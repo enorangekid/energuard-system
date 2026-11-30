@@ -31,6 +31,21 @@
     { min: 100, max: 150, margin: 250 },
   ];
 
+  /* 에너가드컴퍼니 스마트스토어 상품번호(2026-11-30 등록) — 단품은 두께마다 하나, 모음전은 50~150T 한 상품 */
+  const DRAIN_PRODUCT_CODES = {
+    150: '13909962193', 140: '13909961195', 130: '13909959539', 120: '13909956914', 110: '13909955656', 100: '13909954568',
+    90: '13909953615', 80: '13909943954', 70: '13909941479', 60: '13909940113', 50: '13909937859',
+  };
+  const DRAIN_MOEUM_CODE = '13909862802';
+
+  /* 품명 셀의 [단품]·[모음전] — 다른 탭처럼 누르면 상품코드를 복사한다(단품은 두께 큰 순서로 전부) */
+  window.copyDrainCodes = function (kind) {
+    const codes = kind === 'moeum'
+      ? [DRAIN_MOEUM_CODE]
+      : DRAIN_ROWS.slice().sort((a, b) => b - a).map(t => DRAIN_PRODUCT_CODES[t]).filter(Boolean);
+    _copyToClipboard(codes.join('\n'));
+  };
+
   const bandOf = (bands, t) => bands.find(b => t >= b.min && t <= b.max);
 
   function draw() {
@@ -66,8 +81,11 @@
         </tbody>
       </table>`;
 
-    const moeumBtn = `<div class="pgl-btns pgl-btns-fit"><button type="button" class="pgl-btn pgl-btn-wide" onclick="event.stopPropagation();exportDrainOptionExcel()" title="스마트스토어 모음전 옵션 엑셀 내려받기">모음전 엑셀</button></div>`;
-    const nameTd = `<td rowspan="${rows.length}" class="pricing-name-cell bead-name-cell pu-iia"><span class="pnc-code">배수판</span><span class="pnc-cat">경질배수판</span><span class="pnc-grade">2종 2호 사양</span>${moeumBtn}</td>`;
+    const codeBtns = `<div class="pgl-btns">
+      <button type="button" class="pgl-btn" onclick="event.stopPropagation();copyDrainCodes('danpum')" title="클릭: 단품 코드 ${Object.keys(DRAIN_PRODUCT_CODES).length}개 전체 복사 (150T → 50T)">단품</button>
+      <button type="button" class="pgl-btn" onclick="event.stopPropagation();copyDrainCodes('moeum')" title="클릭: 모음전 코드 복사 (${DRAIN_MOEUM_CODE})">모음전</button>
+    </div>`;
+    const nameTd = `<td rowspan="${rows.length}" class="pricing-name-cell bead-name-cell pu-iia"><span class="pnc-code">배수판</span><span class="pnc-cat">경질배수판</span><span class="pnc-grade">2종 2호 사양</span>${codeBtns}</td>`;
     const dash = '<span style="color:#d1d5db;font-size:12px;">—</span>';
     const tbody = rows.map(({ t, r }, i) => _resultRow(t, r, dash, i === 0 ? nameTd : '', dash)).join('');
 
@@ -102,7 +120,7 @@
       _resultCard('경질배수판 단가표', '규격: 1000×2000mm', subtabBar, resultTableHtml);
   }
 
-  /* 모음전 옵션 엑셀(2026-11-30) — 경질우레탄 탭의 _doPuExport와 같은 서식(.xls, 대표가 요약 + 옵션가는 50T 대비 차액).
+  /* 모음전 옵션 엑셀(2026-11-30, 상단 [모음전 옵션] 버튼) — 경질우레탄 탭의 _doPuExport와 같은 서식(.xls, 대표가 요약 + 옵션가는 50T 대비 차액).
      상품명에는 등급(2종 2호)을 넣지 않는다(사용자: 기반 사양일 뿐 배수판의 규격 등급이 아님). */
   const DRAIN_OPTION_HEADER = '경질우레탄 단열배수판';
 
