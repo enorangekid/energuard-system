@@ -66,7 +66,8 @@
         </tbody>
       </table>`;
 
-    const nameTd = `<td rowspan="${rows.length}" class="pricing-name-cell bead-name-cell pu-iia"><span class="pnc-code">배수판</span><span class="pnc-cat">경질배수판</span><span class="pnc-grade">2종 2호 사양</span></td>`;
+    const moeumBtn = `<div class="pgl-btns pgl-btns-fit"><button type="button" class="pgl-btn pgl-btn-wide" onclick="event.stopPropagation();exportDrainOptionExcel()" title="스마트스토어 모음전 옵션 엑셀 내려받기">모음전 엑셀</button></div>`;
+    const nameTd = `<td rowspan="${rows.length}" class="pricing-name-cell bead-name-cell pu-iia"><span class="pnc-code">배수판</span><span class="pnc-cat">경질배수판</span><span class="pnc-grade">2종 2호 사양</span>${moeumBtn}</td>`;
     const dash = '<span style="color:#d1d5db;font-size:12px;">—</span>';
     const tbody = rows.map(({ t, r }, i) => _resultRow(t, r, dash, i === 0 ? nameTd : '', dash)).join('');
 
@@ -100,6 +101,40 @@
       </div>` +
       _resultCard('경질배수판 단가표', '규격: 1000×2000mm', subtabBar, resultTableHtml);
   }
+
+  /* 모음전 옵션 엑셀(2026-11-30) — 경질우레탄 탭의 _doPuExport와 같은 서식(.xls, 대표가 요약 + 옵션가는 50T 대비 차액).
+     상품명에는 등급(2종 2호)을 넣지 않는다(사용자: 기반 사양일 뿐 배수판의 규격 등급이 아님). */
+  const DRAIN_OPTION_HEADER = '경질우레탄 단열배수판';
+
+  function saveOptionExcel() {
+    const list = window.DRAINBOARD_PRICES || [];
+    if (!list.length || typeof _moeumSummaryRows !== 'function') {
+      showToast('경질배수판 가격 데이터가 없습니다.', 'error');
+      return;
+    }
+    const basePrice = list[0].price;
+    const rows = [
+      ..._moeumSummaryRows(basePrice, list.map(p => p.price)),
+      [DRAIN_OPTION_HEADER, '옵션가', '재고수량', '관리코드', '사용여부'],
+      ...list.map(p => [`1000x2000 ${p.thickness}T`, p.price - basePrice, 99999, '', 'Y']),
+    ];
+    const wb = XLSX.utils.book_new();
+    const ws = XLSX.utils.aoa_to_sheet(rows);
+    ws['!cols'] = [{ wch: 22 }, { wch: 12 }, { wch: 10 }, { wch: 12 }, { wch: 8 }];
+    XLSX.utils.book_append_sheet(wb, ws, '경질배수판 옵션');
+    const now = new Date();
+    const dateStr = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
+    XLSX.writeFile(wb, `스마트스토어_경질우레탄_단열배수판_옵션_${dateStr}.xls`);
+    showToast('경질배수판 모음전 엑셀 저장 완료!', 'success');
+  }
+
+  window.exportDrainOptionExcel = function () {
+    if (typeof XLSX !== 'undefined') { saveOptionExcel(); return; }
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+    s.onload = saveOptionExcel;
+    document.head.appendChild(s);
+  };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', draw); else draw();
 })();

@@ -1413,6 +1413,8 @@ window.exportCurrentTabOption = function() {
     exportFrOptionExcel(_subtabState.fr);
   } else if (_activePricingTab === 'pf') {
     exportPfOptionExcel(_subtabState.pf);
+  } else if (_activePricingTab === 'drainboard' && typeof window.exportDrainOptionExcel === 'function') {
+    window.exportDrainOptionExcel();
   } else {
     showToast('현재 탭에서는 모음전 옵션 엑셀을 지원하지 않습니다.', 'error');
   }
