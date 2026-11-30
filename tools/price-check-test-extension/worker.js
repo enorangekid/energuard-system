@@ -576,6 +576,8 @@ async function arm(){await chrome.alarms.create(ALARM,{delayInMinutes:0.5});}
 
 function listMapping(item){
   const m={...(item.mapping||{})};
+  // 경질배수판은 전용 상품 목록 주소가 없어 목록 대표가 대신 상품 페이지를 하나씩 확인한다(0.32.8).
+  if(m.product_type==='drain')return null;
   if(['iso','isopink'].includes(m.product_type)||[true,1,'true','1'].includes(m.is_bundle)||!(Number(m.thickness)>0)||!m.grade_id)return null;
   if(m.product_type==='pu'){
     if(!['ic','iiia','iia','id_in','id_out'].includes(m.grade_id))return null;

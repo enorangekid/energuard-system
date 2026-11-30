@@ -47,6 +47,7 @@
     if(tabId==='isopink')return 'iso';
     if(tabId==='fr')return window._subtabState?.fr || 'fr_bul';
     if(tabId==='bead'||tabId==='pu'||tabId==='pf')return tabId;
+    if(tabId==='drainboard')return 'drain';
     return null;
   }
   window.openPriceCheckTest=function(tabId) {
@@ -77,6 +78,7 @@
               <option value="pf">PF보드</option>
               <option value="fr_jun">준불연열반사</option>
               <option value="fr_bul">불연열반사</option>
+              <option value="drain">경질배수판</option>
             </select>
           </label>
         </div>
@@ -155,8 +157,15 @@
         const category=dialog.querySelector('[data-category]').value;
         const selected=[...byId.keys()].filter(id=>mappingMatchesCategory(byId.get(id),category));
         if(!selected.length)throw Error('해당 카테고리에 등록된 상품 매핑이 없습니다.');
+        // 경질배수판은 판매가가 단가표 코드에 고정이라 이 화면의 두께별 가격을 함께 넘긴다(확장 0.32.8부터 읽는다).
+        const pricing={...live.data[0]};
+        if(selected.some(id=>byId.get(id).product_type==='drain')){
+          if(compareExtensionVersions(extension.version,'0.32.8')<0)throw Error('경질배수판 검사는 통합 확장 0.32.8 이상이 필요합니다. 확장을 리로드한 뒤 이 페이지도 새로고침해주세요.');
+          if(!window.DRAINBOARD_PRICES?.length)throw Error('경질배수판 단가를 읽지 못했습니다.');
+          pricing.drain=window.DRAINBOARD_PRICES.map(p=>({thickness:p.thickness,price:p.price}));
+        }
         const listUrl=CATEGORY_LIST_URL[category]||null;
-        await request('start',{pricing:live.data[0],listUrl,items:selected.map(productId=>({productId,productUrl:byId.get(productId).product_url||`https://smartstore.naver.com/energuardcompany/products/${productId}`,mapping:byId.get(productId)}))});
+        await request('start',{pricing,listUrl,items:selected.map(productId=>({productId,productUrl:byId.get(productId).product_url||`https://smartstore.naver.com/energuardcompany/products/${productId}`,mapping:byId.get(productId)}))});
         await refresh();
       } catch(error){status.textContent=error.message || '검사 실패';}
       finally{busy=false;button.disabled=!!snapshot?.running;}

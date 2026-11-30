@@ -112,6 +112,7 @@
             <label class="pricing-base-month-label">단가 기준 년월</label>
             <input type="month" class="pricing-input-field pricing-month-field" value="2026-11" readonly>
           </div>
+          ${typeof window.openPriceCheckTest === 'function' ? `<button type="button" class="pricing-margin-edit-btn" onclick="openPriceCheckTest('drainboard')" title="배수판 상품(단품·모음전) 스토어 판매가가 이 표와 같은지 확인합니다(가격은 바꾸지 않음)">스토어 가격검사</button>` : ''}
         </div>
         <div class="pricing-cost-card-inner">
           <div class="pricing-input-table-wrap">${costTable}</div>
@@ -123,6 +124,8 @@
   /* 모음전 옵션 엑셀(2026-11-30, 상단 [모음전 옵션] 버튼) — 경질우레탄 탭의 _doPuExport와 같은 서식(.xls, 대표가 요약 + 옵션가는 50T 대비 차액).
      상품명에는 등급(2종 2호)을 넣지 않는다(사용자: 기반 사양일 뿐 배수판의 규격 등급이 아님). */
   const DRAIN_OPTION_HEADER = '경질우레탄 단열배수판';
+  /* 관리코드(2026-11-30 확정) — 경질우레탄(U1_·U2_·UQ_…_E)과 같은 방식, UDB = 우레탄 배수판 */
+  const drainManageCode = t => `UDB_1000_2000_${t}_E`;
 
   function saveOptionExcel() {
     const list = window.DRAINBOARD_PRICES || [];
@@ -134,7 +137,7 @@
     const rows = [
       ..._moeumSummaryRows(basePrice, list.map(p => p.price)),
       [DRAIN_OPTION_HEADER, '옵션가', '재고수량', '관리코드', '사용여부'],
-      ...list.map(p => [`1000x2000 ${p.thickness}T`, p.price - basePrice, 99999, '', 'Y']),
+      ...list.map(p => [`1000x2000 ${p.thickness}T`, p.price - basePrice, 99999, drainManageCode(p.thickness), 'Y']),
     ];
     const wb = XLSX.utils.book_new();
     const ws = XLSX.utils.aoa_to_sheet(rows);
