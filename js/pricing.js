@@ -1599,6 +1599,7 @@ async function syncAppProductPrices(source) {
     'iiia':  'U2_1',
     'iia':   'U2_2',
     'id_in': 'UQ',
+    'id_out': 'UQF', // 심재 준불연(외단열) — 2026-12-01까지 빠져 있어 앱 가격이 따라오지 않았다
   };
   PU_GRADES.forEach(grade => {
     const prefix = PU_CODE_MAP[grade.id];
@@ -1624,7 +1625,9 @@ async function syncAppProductPrices(source) {
     'kdo_l': 'KRPF_QF_1200_2000',
     'kdi_s': 'KRPF_Q_600_1200',
     'kdi_l': 'KRPF_Q_1200_2000',
+    'imo_s': 'IMPF_QF_600_1200', // 수입산 600×1200 두 품목도 2026-12-01 추가(위 UQF와 같은 누락)
     'imo_l': 'IMPF_QF_1000_1200',
+    'imi_s': 'IMPF_Q_600_1200',
     'imi_l': 'IMPF_Q_1000_1200',
   };
   PF_GRADES.forEach(grade => {
