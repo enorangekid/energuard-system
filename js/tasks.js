@@ -1153,7 +1153,7 @@ async function sendChatMessage() {
         } 
         else if (data.error) {
             console.error("Gemini API Error:", data.error);
-            appendChatMessage('model', `🚨 API 오류: ${data.error.message || '서버 응답 오류'}`);
+            appendChatMessage('model', `🚨 API 오류: ${(typeof data.error === 'string' ? data.error : data.error.message) || '서버 응답 오류'}`);
             chatHistory.pop(); 
         } 
         else {
