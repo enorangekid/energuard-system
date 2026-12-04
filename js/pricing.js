@@ -3818,6 +3818,19 @@ function buildAutoPriceTable(tabId) {
         </tr>`;
       });
     });
+    // 준불연 비드법 — 앱 DB에 있는데 이 표에만 없었다(2026-12-04 사용자 발견). 규격별 등급(ib_06=600×1200, ib_09=900×1800),
+    // 50T부터. 앱 동기화(syncAppProductPrices)와 같이 고정가(오버라이드)까지 반영한 _beadRealPrice로 계산한다.
+    [['ib_06', '600×1200'], ['ib_09', '900×1800']].forEach(([gid, spec]) => {
+      const grade = BEAD_GRADES.find(g => g.id === gid);
+      if (!grade) return;
+      _rowsOf('bead', grade).forEach(t => {
+        rows += `<tr>
+          <td style="text-align:left;font-weight:600;">준불연 비드법단열재</td>
+          <td style="text-align:center;">—</td><td style="text-align:center;">${spec}</td><td class="td-thick">${t}T</td>
+          <td class="td-highlight">${fmt(_beadRealPrice(grade, t))}</td><td style="text-align:center;">장</td>
+        </tr>`;
+      });
+    });
   }
 
   else if (tabId === 'pu') {
