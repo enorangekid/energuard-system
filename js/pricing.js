@@ -83,6 +83,11 @@ const BEAD_ROWS = [
   190,200,210,220,230,240,250,260,270,280,290,300
 ];
 
+// 2026-12-04: 준불연 비드법(I-B 0.9×1.8·0.6×1.2)은 10T~40T를 더 이상 팔지 않아 50T부터만 쓴다(사용자 결정).
+// 1종·2종은 그대로 BEAD_ROWS(10~300T). 이 등급의 두께 목록은 grade.rows(_rowsOf)로 읽는다 — 다시 팔면 50 앞에 10~40을 적으면 된다
+// (옛 이력의 마진·고정가 값은 DB에 그대로 있다).
+const BEAD_JUN_ROWS = BEAD_ROWS.filter(t => t >= 50);
+
 const BEAD_GRADES = [
   { id:'ia1',   label:'I-A-1',   sub:'2종 3호', area:1.62, colorClass:'bead-2jong', marginKey:'bead_m2_3' },
   { id:'iia1',  label:'II-A-1',  sub:'2종 2호', area:1.62, colorClass:'bead-2jong', marginKey:'bead_m2_2' },
@@ -90,8 +95,8 @@ const BEAD_GRADES = [
   { id:'ia2',   label:'I-A-2',   sub:'1종 3호', area:1.62, colorClass:'bead-1jong', marginKey:'bead_m1_3' },
   { id:'iia2',  label:'II-A-2',  sub:'1종 2호', area:1.62, colorClass:'bead-1jong', marginKey:'bead_m1_2' },
   { id:'iiib',  label:'III-B',   sub:'1종 1호', area:1.62, colorClass:'bead-1jong', marginKey:'bead_m1_1' },
-  { id:'ib_09', label:'I-B',     sub:'심재 준불연 0.9×1.8', area:1.62, colorClass:'bead-junbul', marginKey:'bead_mj' },
-  { id:'ib_06', label:'I-B',     sub:'심재 준불연 0.6×1.2', area:0.72, colorClass:'bead-junbul', marginKey:'bead_mj' },
+  { id:'ib_09', label:'I-B',     sub:'심재 준불연 0.9×1.8', area:1.62, colorClass:'bead-junbul', marginKey:'bead_mj', rows:BEAD_JUN_ROWS },
+  { id:'ib_06', label:'I-B',     sub:'심재 준불연 0.6×1.2', area:0.72, colorClass:'bead-junbul', marginKey:'bead_mj', rows:BEAD_JUN_ROWS },
 ];
 
 /* 비드법 마진 기본값 */
@@ -1062,7 +1067,7 @@ function _gradesOf(tabId) {
 /* ── 상품별 두께 목록 조회 ── */
 function _rowsOf(tabId, grade) {
   if (tabId === 'isopink') return grade.rows;
-  if (tabId === 'bead') return BEAD_ROWS;
+  if (tabId === 'bead') return grade?.rows || BEAD_ROWS; // 준불연(ib_*)은 50T부터(BEAD_JUN_ROWS)
   if (tabId === 'pu')   return grade.rows;
   if (tabId === 'pf')   return PF_ROWS;
   if (tabId === 'fr')   return grade.rows;
@@ -1578,20 +1583,19 @@ async function syncAppProductPrices(source) {
     });
   });
 
-  // 준불연 비드법
-  const beadJun = BEAD_GRADES.find(g => g.id === 'ib_09');
-  if (beadJun) {
-    BEAD_ROWS.forEach(t => {
-      const costId = _getCostId('bead', beadJun, t);
+  // 준불연 비드법 — 2026-12-04: 규격마다 자기 등급(ib_09=0.9×1.8, ib_06=0.6×1.2)의 원가·마진·고정가로 계산한다.
+  // 예전엔 600×1200 코드에도 0.9×1.8 가격을 그대로 넣어서 앱에 두 규격이 같은 가격으로 나갔다(사용자 발견).
+  const JUN_CODE_MAP = { 'ib_09': 'NeoQF_900_1800', 'ib_06': 'NeoQF_600_1200' };
+  BEAD_GRADES.filter(g => JUN_CODE_MAP[g.id]).forEach(grade => {
+    _rowsOf('bead', grade).forEach(t => { // 50T부터(10~40T는 2026-12-04 판매 중단)
+      const costId = _getCostId('bead', grade, t);
       const cost = costId ? cval(costId) : 0;
-      const margin = _getMargin('bead', beadJun, t, marginsData);
-      const r = cost ? calcSheetRow(cost, margin, t, beadJun.area) : null;
+      const margin = _getMargin('bead', grade, t, marginsData);
+      const r = cost ? calcSheetRow(cost, margin, t, grade.area) : null;
       if (!r) return;
-      const price = overrideFor('bead', beadJun, t) ?? r.realPrice;
-      push(`NeoQF_900_1800_${t}_E`, price);
-      push(`NeoQF_600_1200_${t}_E`, price);
+      push(`${JUN_CODE_MAP[grade.id]}_${t}_E`, overrideFor('bead', grade, t) ?? r.realPrice);
     });
-  }
+  });
 
   /* 3. 경질우레탄 */
   const PU_CODE_MAP = {
@@ -2045,6 +2049,11 @@ function buildBeadModalBody() {
   BEAD_ROWS.forEach(t => {
     html += `<tr><td class="pim-td-t">${t}T</td>`;
     grades.forEach(g => {
+      // 준불연은 10T~40T를 안 팔아서(2026-12-04) 칸을 비운다 — 입력칸이 없어도 저장·계산에는 영향이 없다
+      if (g.key === 'bead_mj' && !BEAD_JUN_ROWS.includes(t)) {
+        html += `<td class="pim-td-na">—</td><td class="pim-td-na pim-td-diff-na"></td>`;
+        return;
+      }
       const fieldId = `${g.key}_t${t}`;
       // 준불연은 대표(가상) id라 실제 값은 첫 번째 실 필드(ib_09)에서 읽어온다(2026-09-08).
       const realId = _modalFieldTargets('bead', fieldId)[0];
@@ -2903,7 +2912,7 @@ async function _doExport() {
       _commonHeaderFor('bead'),
     ];
     BEAD_GRADES.forEach(grade => {
-      BEAD_ROWS.forEach(t => {
+      _rowsOf('bead', grade).forEach(t => {
         const costId = _getCostId('bead', grade, t);
         const costPerM2 = costId ? fieldVal(costId) : 0;
         const marginPerM2 = _getMargin('bead', grade, t);
@@ -3276,15 +3285,16 @@ function _doBeadExport(type) {
   } else if (type === 'junbul') {
     const g09 = BEAD_GRADES.find(g => g.id === 'ib_09');
     const g06 = BEAD_GRADES.find(g => g.id === 'ib_06');
-    // 기준가: 600x1200 10T = 0
-    const basePrice = _beadRealPrice(g06, BEAD_ROWS[0]);
+    // 기준가: 600x1200 최소 두께(50T) = 0 — 10T~40T는 2026-12-04 판매 중단(BEAD_JUN_ROWS)
+    const junRows = _rowsOf('bead', g06);
+    const basePrice = _beadRealPrice(g06, junRows[0]);
     if (!basePrice) { showToast('준불연 원가 데이터가 없습니다.', 'error'); return; }
-    const allPrices = BEAD_ROWS.flatMap(t => [_beadRealPrice(g06, t), _beadRealPrice(g09, t)]).filter(p => p != null);
+    const allPrices = junRows.flatMap(t => [_beadRealPrice(g06, t), _beadRealPrice(g09, t)]).filter(p => p != null);
     const rows = [
       ..._moeumSummaryRows(basePrice, allPrices),
       ['두께', '규격', '옵션가', '재고수량', '관리코드', '사용여부'],
     ];
-    BEAD_ROWS.forEach(t => {
+    junRows.forEach(t => {
       const rp06 = _beadRealPrice(g06, t);
       const rp09 = _beadRealPrice(g09, t);
       const name = `심재준불연 비드법 단열재 ${t}T`;
