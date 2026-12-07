@@ -491,6 +491,10 @@
             <select class="pim-input" data-category><option value="all">전체</option>${categoryOptions}</select>
           </label>
           ${isEsm?`<label class="pctd-field"><span class="pctd-field-label">판매처</span><select class="pim-input" data-market><option value="both">G마켓 + 옥션</option><option value="gmarket">G마켓</option><option value="auction">옥션</option></select></label>`:''}
+          <label class="pctd-field pctd-field-wide">
+            <span class="pctd-field-label">상품번호 지정 (선택)</span>
+            <input type="text" class="pim-input" data-product-ids placeholder="비우면 카테고리 전체 · 번호·주소를 띄어쓰기/쉼표로 구분" style="text-align:left">
+          </label>
         </div>
         <div class="pctd-actions">
           <button type="button" class="pim-btn-confirm" data-run><i class="fa-solid fa-play"></i> 검사 시작</button>
@@ -571,7 +575,18 @@
       if(busy)return;busy=true;const buttons=[...dialog.querySelectorAll('[data-run],[data-run-supp]')];buttons.forEach(b=>{b.disabled=true;});result.replaceChildren();
       try {
         status.textContent='확장 연결 확인 중…';const extension=await request('ping');if(!extension.version || compareExtensionVersions(extension.version,HKD_MIN_EXTENSION)<0)throw Error(`통합 확장을 ${HKD_MIN_EXTENSION} 이상으로 업데이트·리로드해주세요.`);
-        const items=isCoupang?gatherCoupangItems(channelId,dialog.querySelector('[data-category]').value):isEsm?gatherEsmItems(dialog.querySelector('[data-market]').value,dialog.querySelector('[data-category]').value):gatherHkdItems(channelId,dialog.querySelector('[data-category]').value);
+        // 상품번호를 적으면 카테고리와 상관없이 그 상품만 검사한다(번호나 상품 주소를 여러 개 붙여 넣어도 숫자만 뽑는다).
+        const wantedIds=[...new Set((dialog.querySelector('[data-product-ids]').value.match(/\d{5,}/g)||[]))];
+        const categoryValue=wantedIds.length?'all':dialog.querySelector('[data-category]').value;
+        let missingIds=[];
+        let items=isCoupang?gatherCoupangItems(channelId,categoryValue):isEsm?gatherEsmItems(dialog.querySelector('[data-market]').value,categoryValue):gatherHkdItems(channelId,categoryValue);
+        if(wantedIds.length){
+          const found=new Set(items.map(item=>String(item.productId)));
+          const missing=wantedIds.filter(id=>!found.has(id));
+          items=items.filter(item=>wantedIds.includes(String(item.productId)));
+          missingIds=missing;
+          if(missing.length&&!items.length)throw Error(`이 채널 표에서 찾지 못한 상품번호: ${missing.join(', ')}`+(gatherHkdItems.skipped?` (전 옵션 품절·판매중지 상품은 검사에서 제외)`:''));
+        }
         if(!items.length)throw Error('검사할 상품이 없습니다.'+(gatherHkdItems.skipped?` (전 옵션 품절·판매중지 상품 ${gatherHkdItems.skipped}개는 검사에서 제외)`:''));
         if(isCoupang){
           await request('start',{kind:'coupang',channelId,items});
@@ -588,6 +603,7 @@
         await refresh();
         if(isEsm&&gatherEsmItems.missingAuction)status.textContent+=` · 옥션 번호 미등록 ${gatherEsmItems.missingAuction}개 제외`;
         else if(gatherHkdItems.skipped)status.textContent+=` · 전 옵션 품절·판매중지 상품 ${gatherHkdItems.skipped}개는 제외`;
+        if(missingIds.length)status.textContent+=` · 이 채널 표에 없어 제외: ${missingIds.join(', ')}`;
       } catch(error){status.textContent=error.message || '검사 실패';}
       finally{busy=false;buttons.forEach(b=>{b.disabled=!!snapshot?.running;});}
     }

@@ -2350,6 +2350,7 @@
   text-transform: uppercase; letter-spacing: 0.04em;
 }
 .pctd-field select.pim-input { text-align: left; cursor: pointer; }
+.pctd-field-wide { width: auto; flex: 1; }
 
 .pctd-actions {
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
