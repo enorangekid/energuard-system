@@ -2371,7 +2371,9 @@ function _hkCoupangPriceParts(categoryId, productCode, config, item, product) {
   if ((hkdPrice == null || hkdShipping == null) && fixed == null) return null;
   const total = (hkdPrice ?? 0) + (hkdShipping ?? 0);
   const unit = config.roundUp * 100;
-  const listPrice = Math.ceil(total * config.listPercent / unit) * config.roundUp; // 참고 판매가(×1.05, 100원 올림) — 카테고리 공통
+  // item.listPercent — 옵션별 판매가 비율(기본 config.listPercent 105). 쿠팡 백색 스티로폼 600x900 10~100T만 118(2026-12-17 사용자 지시: 반품 손해 때문에 ×1.05 → ×1.18).
+  const listPercent = item && item.listPercent != null ? Number(item.listPercent) : config.listPercent;
+  const listPrice = Math.ceil(total * listPercent / unit) * config.roundUp; // 참고 판매가(×1.05, 100원 올림) — 카테고리 공통
   // 정액 쿠폰 상품(스티로폼 쿠팡 일부 — 사용자 확인 2026-09-22): "쿠폰 10%"가 아니라 "25,000원 쿠폰"처럼
   // 원 단위 정액으로 붙는다. 등록가(쿠폰 적용 전) = 참고 판매가 + 쿠폰 금액, 쿠폰을 적용하면 그 금액만큼
   // 그대로 빠져서 최종가 = 참고 판매가가 된다. item.couponFlat(원)에 쿠폰 금액을 적어두면 이 경로를 탄다 —
@@ -2385,6 +2387,7 @@ function _hkCoupangPriceParts(categoryId, productCode, config, item, product) {
       couponOff: null, couponFlat: Number(item.couponFlat),
       finalPrice: registered - Number(item.couponFlat), registered, winner: false,
       fixed: fixed != null,
+      listPercent,
     };
   }
   // 쿠폰이 없는 옵션(item.noCoupon — 쿠팡 기타단열재: 방습단열초배지·캠핑단열재·난방필름, 사용자 확인 2026-10-20 "기타 단열재는 다 쿠폰이 없다"):
@@ -3204,7 +3207,7 @@ function _hkCoupangCategoryTableHtml(channelId, categoryId, products) {
         ${slim ? '' : `<td>${num(parts?.hkdPrice)}</td>
         <td>${num(parts?.hkdShipping)}</td>
         <td>${num(parts?.total)}</td>
-        <td>${num(parts?.listPrice)}</td>
+        <td>${num(parts?.listPrice)}${parts && parts.listPercent != null && parts.listPercent !== config.listPercent ? `<span class="hk-list-percent-badge" title="이 옵션만 판매가 비율이 다릅니다(기본 ×${config.listPercent / 100})">×${parts.listPercent / 100}</span>` : ''}</td>
         <td${isPlain ? ' title="쿠폰이 없는 상품이라 쿠폰 적용 전 판매가가 없습니다"' : ''}>${isPlain ? '—' : num(parts?.preCoupon)}</td>
         <td class="hk-coupon-off is-off-${parts && parts.couponOff != null ? parts.couponOff : (parts && parts.couponFlat != null ? 'flat' : 'none')}"${isPlain ? ' title="쿠폰이 없고 판매가를 그대로 받습니다"' : (parts && parts.couponFlat != null ? ' title="퍼센트가 아니라 원 단위 정액 쿠폰입니다"' : '')}>${isPlain ? '쿠폰 없음' : (parts && parts.couponFlat != null ? num(parts.couponFlat) + '원' : (parts && parts.couponOff != null ? parts.couponOff + '%' : (blankMissing ? '' : '—')))}</td>
         <td class="hk-price-final${isPlain ? ' is-plain' : ''}"${isPlain ? ' title="쿠폰이 없어서 등록 판매가와 같은 값입니다"' : ''}>${num(parts?.finalPrice)}</td>`}

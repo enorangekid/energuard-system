@@ -978,7 +978,7 @@ const HK_BEAD_11ST_GROUPS = [
       if (couponFlat != null) item.couponFlat = couponFlat;
       else if (item.couponOff == null) item.couponOff = 10;
       const parts = _hkCoupangPriceParts('hk_bead', code, config, item, null);
-      item.prevPrice = parts ? parts.registered : 0;
+      if (item.prevPrice == null) item.prevPrice = parts ? parts.registered : 0; // 덮어쓰기 값에 수정 전 판매가가 있으면 그대로 둔다
       return item;
     });
     return { categoryId: 'hk_bead', productId, baseShipping: 0, jejuShipping: 8000, returnExchange, items };
@@ -990,11 +990,12 @@ const HK_BEAD_11ST_GROUPS = [
       ['91273288182', 'St_430_430_50_2', 6500], ['91273288166', 'St_430_430_100_1', 6500],
     ]),
     // 2026-12-16 600x900 30T 3장 옵션 3개(백색·접착식·네오폴) 품절 — 백색 30T 4장(St_600_900_30_4) 옵션을 새로 만든다(사용자). 같이 생긴 20T 3장·20T 4장·30T 5장은 옵션 구조 때문에 생긴 숨김용이라 단가표에 안 넣는다.
+    // 2026-12-17 이 상품 10~100T는 쿠팡 반품 손해 때문에 판매가 비율 ×1.05 → ×1.18(listPercent 118, 사용자 지시). 200T 이상·다른 스티로폼 상품은 그대로 ×1.05. prevPrice = 올리기 전 쿠팡 등록가.
     group('174891106', '10000', [
-      ['91287911524', 'St_600_900_10_10', 6500, 25000], ['91287941626', 'St_600_900_20_5', 6500, 25000],
-      ['91287941621', 'St_600_900_30_3', 6500, 25000, { status: 'soldout', seedStatus: 'soldout' }], ['96496314898', 'St_600_900_30_4', 6500, 25000],
-      ['91287911536', 'St_600_900_40_2', 6500, 25000],
-      ['91287911539', 'St_600_900_50_2', 6500, 25000], ['91287911531', 'St_600_900_100_1', 6000, 25000],
+      ['91287911524', 'St_600_900_10_10', 6500, 25000, { listPercent: 118, prevPrice: 39200 }], ['91287941626', 'St_600_900_20_5', 6500, 25000, { listPercent: 118, prevPrice: 40700 }],
+      ['91287941621', 'St_600_900_30_3', 6500, 25000, { status: 'soldout', seedStatus: 'soldout' }], ['96496314898', 'St_600_900_30_4', 6500, 25000, { listPercent: 118, prevPrice: 41600 }],
+      ['91287911536', 'St_600_900_40_2', 6500, 25000, { listPercent: 118, prevPrice: 39000 }],
+      ['91287911539', 'St_600_900_50_2', 6500, 25000, { listPercent: 118, prevPrice: 41100 }], ['91287911531', 'St_600_900_100_1', 6000, 25000, { listPercent: 118, prevPrice: 40000 }],
       ['91273879184', 'St_600_900_200_1', 0, 25000], ['91273879186', 'St_600_900_300_1', 0, 25000],
       ['91273879192', 'St_600_900_400_1', 0, 25000], ['91273879179', 'St_600_900_500_1', 0, 25000],
       ['91273879195', 'St_600_900_600_1', 0, 25000],
