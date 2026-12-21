@@ -129,13 +129,13 @@ const HK_ISO_DRAFT_900X1800_BUNDLE_ROWS = [
 ];
 
 const HK_ISO_DRAFT_900X1800_SINGLE_ROWS = [
-  { name:'아이소핑크 10T', unit:250, spec:'10*900*1800', sheetCost:2500, sheetPrice:5000, saleSize:'900*1800-1', saleCost:2500, price:5000, margin:2500, fee:300, vat:500, shipping:'', netMargin:1700, rate:34, refMargin:30 },
-  { name:'아이소핑크 20T', unit:250, spec:'20*900*1800', sheetCost:5000, sheetPrice:9000, saleSize:'900*1800-1', saleCost:5000, price:9000, margin:4000, fee:540, vat:900, shipping:'', netMargin:2560, rate:28, refMargin:30 },
-  { name:'아이소핑크 30T', unit:225, spec:'30*900*1800', sheetCost:6750, sheetPrice:13600, saleSize:'900*1800-1', saleCost:6750, price:13600, margin:6850, fee:816, vat:1360, shipping:'', netMargin:4674, rate:34, refMargin:30 },
-  { name:'아이소핑크 40T', unit:225, spec:'40*900*1800', sheetCost:9000, sheetPrice:18000, saleSize:'900*1800-1', saleCost:9000, price:18000, margin:9000, fee:1080, vat:1800, shipping:'', netMargin:6120, rate:34, refMargin:30 },
-  { name:'아이소핑크 50T', unit:220, spec:'50*900*1800', sheetCost:11000, sheetPrice:23000, saleSize:'900*1800-1', saleCost:11000, price:23000, margin:12000, fee:1380, vat:2300, shipping:'', netMargin:8320, rate:36, refMargin:30 },
-  { name:'아이소핑크 70T', unit:220, spec:'70*900*1800', sheetCost:15400, sheetPrice:34000, saleSize:'900*1800-1', saleCost:15400, price:34000, margin:18600, fee:2040, vat:3400, shipping:'', netMargin:13160, rate:39, refMargin:25 },
-  { name:'아이소핑크 100T', unit:220, spec:'100*900*1800', sheetCost:22000, sheetPrice:43000, saleSize:'900*1800-1', saleCost:22000, price:43000, margin:21000, fee:2580, vat:4300, shipping:'', netMargin:14120, rate:33, refMargin:25 },
+  { name:'아이소핑크 10T', unit:250, spec:'10*900*1800', sheetCost:2500, sheetPrice:5500, saleSize:'900*1800-1', saleCost:2500, price:5500, margin:3000, fee:330, vat:550, shipping:'', netMargin:2120, rate:39, refMargin:30 },
+  { name:'아이소핑크 20T', unit:250, spec:'20*900*1800', sheetCost:5000, sheetPrice:9600, saleSize:'900*1800-1', saleCost:5000, price:9600, margin:4600, fee:576, vat:960, shipping:'', netMargin:3064, rate:32, refMargin:30 },
+  { name:'아이소핑크 30T', unit:225, spec:'30*900*1800', sheetCost:6750, sheetPrice:14600, saleSize:'900*1800-1', saleCost:6750, price:14600, margin:7850, fee:876, vat:1460, shipping:'', netMargin:5514, rate:38, refMargin:30 },
+  { name:'아이소핑크 40T', unit:225, spec:'40*900*1800', sheetCost:9000, sheetPrice:19300, saleSize:'900*1800-1', saleCost:9000, price:19300, margin:10300, fee:1158, vat:1930, shipping:'', netMargin:7212, rate:37, refMargin:30 },
+  { name:'아이소핑크 50T', unit:220, spec:'50*900*1800', sheetCost:11000, sheetPrice:24500, saleSize:'900*1800-1', saleCost:11000, price:24500, margin:13500, fee:1470, vat:2450, shipping:'', netMargin:9580, rate:39, refMargin:30 },
+  { name:'아이소핑크 70T', unit:220, spec:'70*900*1800', sheetCost:15400, sheetPrice:35900, saleSize:'900*1800-1', saleCost:15400, price:35900, margin:20500, fee:2154, vat:3590, shipping:'', netMargin:14756, rate:41, refMargin:25 },
+  { name:'아이소핑크 100T', unit:220, spec:'100*900*1800', sheetCost:22000, sheetPrice:46000, saleSize:'900*1800-1', saleCost:22000, price:46000, margin:24000, fee:2760, vat:4600, shipping:'', netMargin:16640, rate:36, refMargin:25 },
 ];
 
 const HK_ISO_DRAFT_900X1800_HIGH_T_ROWS = [
@@ -183,11 +183,11 @@ const HK_ISO_DRAFT_COUPANG_WINNER_ROWS = [
 ];
 
 const HK_ISO_DRAFT_ADHESIVE_900X1800_SINGLE_ROWS = [
-  { name:'아이소핑크 10T', unit:250, spec:'10*900*1800', sheetCost:3850,  sheetPrice:9000,  saleSize:'900*1800-1', saleCost:3850,  price:9000,  margin:5150,  fee:540,  vat:900,  shipping:'', netMargin:3710,  rate:41, refMargin:45 },
-  { name:'아이소핑크 20T', unit:250, spec:'20*900*1800', sheetCost:6350,  sheetPrice:16500, saleSize:'900*1800-1', saleCost:6350,  price:16500, margin:10150, fee:990,  vat:1650, shipping:'', netMargin:7510,  rate:46, refMargin:45 },
-  { name:'아이소핑크 30T', unit:225, spec:'30*900*1800', sheetCost:8100,  sheetPrice:20500, saleSize:'900*1800-1', saleCost:8100,  price:20500, margin:12400, fee:1230, vat:2050, shipping:'', netMargin:9120,  rate:44, refMargin:45 },
-  { name:'아이소핑크 40T', unit:225, spec:'40*900*1800', sheetCost:10350, sheetPrice:25500, saleSize:'900*1800-1', saleCost:10350, price:25500, margin:15150, fee:1530, vat:2550, shipping:'', netMargin:11070, rate:43, refMargin:45 },
-  { name:'아이소핑크 50T', unit:220, spec:'50*900*1800', sheetCost:12350, sheetPrice:32500, saleSize:'900*1800-1', saleCost:12350, price:32500, margin:20150, fee:1950, vat:3250, shipping:'', netMargin:14950, rate:46, refMargin:45 },
+  { name:'아이소핑크 10T', unit:250, spec:'10*900*1800', sheetCost:3850,  sheetPrice:9500,  saleSize:'900*1800-1', saleCost:3850,  price:9500,  margin:5650,  fee:570,  vat:950,  shipping:'', netMargin:4130,  rate:43, refMargin:45 },
+  { name:'아이소핑크 20T', unit:250, spec:'20*900*1800', sheetCost:6350,  sheetPrice:17100, saleSize:'900*1800-1', saleCost:6350,  price:17100, margin:10750, fee:1026,  vat:1710, shipping:'', netMargin:8014,  rate:47, refMargin:45 },
+  { name:'아이소핑크 30T', unit:225, spec:'30*900*1800', sheetCost:8100,  sheetPrice:21500, saleSize:'900*1800-1', saleCost:8100,  price:21500, margin:13400, fee:1290, vat:2150, shipping:'', netMargin:9960,  rate:46, refMargin:45 },
+  { name:'아이소핑크 40T', unit:225, spec:'40*900*1800', sheetCost:10350, sheetPrice:26800, saleSize:'900*1800-1', saleCost:10350, price:26800, margin:16450, fee:1608, vat:2680, shipping:'', netMargin:12162, rate:45, refMargin:45 },
+  { name:'아이소핑크 50T', unit:220, spec:'50*900*1800', sheetCost:12350, sheetPrice:34000, saleSize:'900*1800-1', saleCost:12350, price:34000, margin:21650, fee:2040, vat:3400, shipping:'', netMargin:16210, rate:48, refMargin:45 },
 ];
 
 const HK_ISO_DRAFT_ADHESIVE_900X1800_BUNDLE_ROWS = [
@@ -957,13 +957,13 @@ const HK_ISO_SHIPPING_BLOCKS = [
     isFreeShipping: false,
     // HK_ISO_DRAFT_900X1800_SINGLE_ROWS와 같은 순서(10T~100T, 전부 -1)
     rows: [
-      { perUnitShipping: 7000,  actualShippingText: '10개마다', coupon: 0, plusAmount: 12000 },
-      { perUnitShipping: 8000,  actualShippingText: '5개마다', coupon: 0, plusAmount: 12000 },
-      { perUnitShipping: 8000,  actualShippingText: '4개마다', coupon: 0, plusAmount: 12000 },
-      { perUnitShipping: 6500,  actualShippingText: '4개마다', coupon: 0, plusAmount: 12000 },
-      { perUnitShipping: 7000,  actualShippingText: '4개마다', coupon: 0, plusAmount: 12000 },
-      { perUnitShipping: 9000,  actualShippingText: '4개마다', coupon: 0, plusAmount: 12000 },
-      { perUnitShipping: 12000, actualShippingText: '2개마다', coupon: 0, plusAmount: 12000 },
+      { perUnitShipping: 7000, actualShippingText: '5개마다', coupon: 0, plusAmount: 5500 },
+      { perUnitShipping: 8000, actualShippingText: '5개마다', coupon: 0, plusAmount: 8000 },
+      { perUnitShipping: 8000, actualShippingText: '4개마다', coupon: 0, plusAmount: 9500 },
+      { perUnitShipping: 6500, actualShippingText: '3개마다', coupon: 0, plusAmount: 9500 },
+      { perUnitShipping: 7000, actualShippingText: '3개마다', coupon: 0, plusAmount: 12000 },
+      { perUnitShipping: 9000, actualShippingText: '2개마다', coupon: 0, plusAmount: 10500 },
+      { perUnitShipping: 12000, actualShippingText: '2개마다', coupon: 0, plusAmount: 16000 },
     ],
   },
   {
@@ -999,11 +999,11 @@ const HK_ISO_SHIPPING_BLOCKS = [
     isFreeShipping: false,
     // HK_ISO_DRAFT_ADHESIVE_900X1800_SINGLE_ROWS와 같은 순서(10T~50T, 전부 -1)
     rows: [
-      { perUnitShipping: 7000, actualShippingText: '10개마다', coupon: 0, plusAmount: 12000 },
-      { perUnitShipping: 8000, actualShippingText: '5개마다', coupon: 0, plusAmount: 12000 },
-      { perUnitShipping: 8000, actualShippingText: '4개마다', coupon: 0, plusAmount: 12000 },
-      { perUnitShipping: 6500, actualShippingText: '4개마다', coupon: 0, plusAmount: 12000 },
-      { perUnitShipping: 7000, actualShippingText: '4개마다', coupon: 0, plusAmount: 12000 },
+      { perUnitShipping: 7000, actualShippingText: '5개마다', coupon: 0, plusAmount: 5500 },
+      { perUnitShipping: 8000, actualShippingText: '5개마다', coupon: 0, plusAmount: 8000 },
+      { perUnitShipping: 8000, actualShippingText: '4개마다', coupon: 0, plusAmount: 9500 },
+      { perUnitShipping: 6500, actualShippingText: '3개마다', coupon: 0, plusAmount: 9500 },
+      { perUnitShipping: 7000, actualShippingText: '3개마다', coupon: 0, plusAmount: 12000 },
     ],
   },
   {
@@ -1745,29 +1745,29 @@ const HK_CHANNEL_LISTINGS = {
     },
     // ── 2026-09-21 추가 2차: 900x1800 단품은 옵션 하나마다 상품ID가 따로(상품당 옵션 1개),
     //    배송비/배송비기준/제주/편도교환도 상품마다 다르다(엑셀 원본 그대로).
-    { categoryId: 'hk_isopink', productId: '8324406068',  baseShipping: 12000, shippingBasis: '10개마다', jejuShipping: 20000, returnExchange: '21000/42000',
+    { categoryId: 'hk_isopink', productId: '8324406068',  baseShipping: 5500, shippingBasis: '5개마다', jejuShipping: 20000, returnExchange: '21000/42000',
       items: [{ productCode: 'Iso_900_1800_10_1',   prevPrice: 3800,  prevShipping: 10400 }] },
-    { categoryId: 'hk_isopink', productId: '8456757485',  baseShipping: 12000, shippingBasis: '5개마다', jejuShipping: 20000, returnExchange: '14000/28000',
+    { categoryId: 'hk_isopink', productId: '8456757485',  baseShipping: 8000, shippingBasis: '5개마다', jejuShipping: 20000, returnExchange: '14000/28000',
       items: [{ productCode: 'Iso_900_1800_20_1',   prevPrice: 7700,  prevShipping: 11700 }] },
-    { categoryId: 'hk_isopink', productId: '11097629335', baseShipping: 12000, shippingBasis: '4개마다', jejuShipping: 20000, returnExchange: '14000/28000',
+    { categoryId: 'hk_isopink', productId: '11097629335', baseShipping: 9500, shippingBasis: '4개마다', jejuShipping: 20000, returnExchange: '14000/28000',
       items: [{ productCode: 'Iso_900_1800_30_1',   prevPrice: 11000, prevShipping: 11700 }] },
-    { categoryId: 'hk_isopink', productId: '8324375715',  baseShipping: 12000, shippingBasis: '4개마다', jejuShipping: 20000, returnExchange: '18000/36000',
+    { categoryId: 'hk_isopink', productId: '8324375715',  baseShipping: 9500, shippingBasis: '3개마다', jejuShipping: 20000, returnExchange: '18000/36000',
       items: [{ productCode: 'Iso_900_1800_40_1',   prevPrice: 15800, prevShipping: 10000 }] },
-    { categoryId: 'hk_isopink', productId: '8131395351',  baseShipping: 12000, shippingBasis: '4개마다', jejuShipping: 30000, returnExchange: '14000/28000',
+    { categoryId: 'hk_isopink', productId: '8131395351',  baseShipping: 12000, shippingBasis: '3개마다', jejuShipping: 30000, returnExchange: '14000/28000',
       items: [{ productCode: 'Iso_900_1800_50_1',   prevPrice: 17300, prevShipping: 10400 }] },
-    { categoryId: 'hk_isopink', productId: '8324347562',  baseShipping: 12000, shippingBasis: '4개마다', jejuShipping: 20000, returnExchange: '14000/28000',
+    { categoryId: 'hk_isopink', productId: '8324347562',  baseShipping: 10500, shippingBasis: '2개마다', jejuShipping: 20000, returnExchange: '14000/28000',
       items: [{ productCode: 'Iso_900_1800_70_1',   prevPrice: 29000, prevShipping: 13000 }] },
-    { categoryId: 'hk_isopink', productId: '8324352040',  baseShipping: 12000, shippingBasis: '2개마다', jejuShipping: 20000, returnExchange: '18000/36000',
+    { categoryId: 'hk_isopink', productId: '8324352040',  baseShipping: 16000, shippingBasis: '2개마다', jejuShipping: 20000, returnExchange: '18000/36000',
       items: [{ productCode: 'Iso_900_1800_100_1',  prevPrice: 35500, prevShipping: 17000 }] },
-    { categoryId: 'hk_isopink', productId: '10181453964', baseShipping: 12000, shippingBasis: '10개마다', jejuShipping: 20000, returnExchange: '21000/42000',
+    { categoryId: 'hk_isopink', productId: '10181453964', baseShipping: 5500, shippingBasis: '5개마다', jejuShipping: 20000, returnExchange: '21000/42000',
       items: [{ productCode: 'IsoA_900_1800_10_1',  prevPrice: 8500,  prevShipping: 10400 }] },
-    { categoryId: 'hk_isopink', productId: '10181564057', baseShipping: 12000, shippingBasis: '5개마다', jejuShipping: 20000, returnExchange: '14000/28000',
+    { categoryId: 'hk_isopink', productId: '10181564057', baseShipping: 8000, shippingBasis: '5개마다', jejuShipping: 20000, returnExchange: '14000/28000',
       items: [{ productCode: 'IsoA_900_1800_20_1',  prevPrice: 14250, prevShipping: 11700 }] },
-    { categoryId: 'hk_isopink', productId: '10181571912', baseShipping: 12000, shippingBasis: '4개마다', jejuShipping: 20000, returnExchange: '14000/28000',
+    { categoryId: 'hk_isopink', productId: '10181571912', baseShipping: 9500, shippingBasis: '4개마다', jejuShipping: 20000, returnExchange: '14000/28000',
       items: [{ productCode: 'IsoA_900_1800_30_1',  prevPrice: 20200, prevShipping: 11700 }] },
-    { categoryId: 'hk_isopink', productId: '10181582241', baseShipping: 12000, shippingBasis: '4개마다', jejuShipping: 20000, returnExchange: '18000/36000',
+    { categoryId: 'hk_isopink', productId: '10181582241', baseShipping: 9500, shippingBasis: '3개마다', jejuShipping: 20000, returnExchange: '18000/36000',
       items: [{ productCode: 'IsoA_900_1800_40_1',  prevPrice: 23750, prevShipping: 10000 }] },
-    { categoryId: 'hk_isopink', productId: '10181586522', baseShipping: 12000, shippingBasis: '4개마다', jejuShipping: 30000, returnExchange: '14000/28000',
+    { categoryId: 'hk_isopink', productId: '10181586522', baseShipping: 12000, shippingBasis: '3개마다', jejuShipping: 30000, returnExchange: '14000/28000',
       items: [{ productCode: 'IsoA_900_1800_50_1',  prevPrice: 31300, prevShipping: 10400 }] },
     // 600 계열 고티: 상품 하나에 옵션 2개(600x430, 600x860) — 기준가는 첫 옵션(600x430)
     { categoryId: 'hk_isopink', productId: '10185646787', baseShipping: 0, shippingBasis: '-', jejuShipping: 30000, returnExchange: '20000/40000',
@@ -2104,41 +2104,25 @@ Object.values(HK_CHANNEL_LISTINGS).forEach(list => list.forEach(product => {
 }));
 
 /* ═══════════════════════════════════════
+   아이소핑크 900x1800 일반 단품 — 배송 기준·배송비 재조정 (2026-12-21, 사용자 결정 B안)
+   · 배송 기준을 박스 두께에 맞춰 10T 5 · 20T 5 · 30T 4 · 40T 3 · 50T 3 · 70T 2 · 100T 2개마다로.
+   · 대신택배 부피(가로×세로×높이 cm) 운임표로 박스 하나 실제 택배비를 냈다: 7,000 · 10,000 · 12,000 · 12,000 · 15,000 · 13,000 · 20,000.
+   · 박스 가득 금액이 실제 택배비 ×1.1이 되게 하되, 배송비는 약 80%만 보이게(5,500 · 8,000 · 9,500 · 9,500 · 12,000 · 10,500 · 16,000)
+     하고 나머지를 장당 판매가에 나눠 얹었다: 5,500 · 9,600 · 14,600 · 19,300 · 24,500 · 35,900 · 46,000.
+   · 10/21 정리(나라단열 가격, 12,000원 통일)를 불러올 때 자동으로 덮어쓰던 일반 단품 마이그레이션은 이번 값을 되돌리지 않게 뺐다. 접착식 단품(10~50T)도 같은 기준·배송비로 바꾸고(사용자 지시) 판매가를 같은 몫만큼 올렸다: 9,500 · 17,100 · 21,500 · 26,800 · 34,000(스토어 판매가는 +500 쿠폰분 그대로 — pricing-hankook-store-price.js).
+═══════════════════════════════════════ */
+/* ═══════════════════════════════════════
    아이소핑크 900x1800 단품 — 판매가 나라단열과 같게 + 배송비·조건 정리 (2026-10-21, 사용자 결정)
    · 일반 단품 7개 판매가를 나라단열 1장 가격과 같게 올린다: 10T 5,000 · 20T 9,000 · 30T 13,600 · 40T 18,000 · 50T 23,000 · 70T 34,000 · 100T 43,000.
    · 일반·접착식 단품 12개의 배송비·조건을 나라단열 조건(N개마다)에 맞추고 배송비만 낮게: 전부 12,000원(2026-10-21 최종 — 처음엔 20T·30T 8,500원이었다가 통일)
      (우리 박스 기준 10T 10개마다 · 20T 5 · 30T 4 · 40T 4 · 50T 4 · 70T 4 · 100T 2개마다). 접착식 단품 판매가는 그대로.
    DB에 저장된 값이 있으면 코드 기본값을 덮어쓰므로, **저장값이 예전 기본값 그대로일 때만** 새 값으로 바꾼다(그 뒤 사용자가 고친 값은 건드리지 않는다).
    단가표를 불러올 때 한 번 적용되고(이력 복원에는 안 씀), [저장]하면 새 값이 DB에 남아 더는 바뀌지 않는다. */
-const HK_ISO_SINGLE_PRICE_MIGRATION = [
-  ['Iso_900_1800_10_1', 4200, 5000], ['Iso_900_1800_20_1', 8400, 9000], ['Iso_900_1800_30_1', 12500, 13600], ['Iso_900_1800_40_1', 17000, 18000],
-  ['Iso_900_1800_50_1', 20000, 23000], ['Iso_900_1800_70_1', 27000, 34000], ['Iso_900_1800_100_1', 36500, 43000],
+const HK_ISO_SINGLE_PRICE_MIGRATION = [ // 2026-12-21 일반 단품 판매가·배송을 다시 정해서(위 메모) 비웠다 — 예전 값을 새 값으로 바꾸는 일이 더는 없다.
 ];
 const HK_ISO_SINGLE_SHIPPING_MIGRATION = [ // [상품ID, 새 배송비, 새 조건, 바꿀 수 있는 예전 값들 [[배송비, 조건], …]] — 예전 기본값이거나 중간(2026-10-21 1차) 값이면 새 값으로
-  ['8324406068', 12000, '10개마다', [[10400, '5개마다']]],
-  ['8456757485', 12000, '5개마다', [[11700, '3개마다'], [8500, '4개마다'], [8500, '5개마다']]],
-  ['11097629335', 12000, '4개마다', [[11700, '2개마다'], [8500, '3개마다'], [8500, '4개마다']]],
-  ['8324375715', 12000, '4개마다', [[10000, '1개마다']]],
-  ['8131395351', 12000, '4개마다', [[10400, '1개마다'], [12000, '3개마다']]],
-  ['8324347562', 12000, '4개마다', [[13000, '1개마다'], [12000, '3개마다']]],
-  ['8324352040', 12000, '2개마다', [[17000, '1개마다']]],
-  ['10181453964', 12000, '10개마다', [[10400, '5개마다']]],
-  ['10181564057', 12000, '5개마다', [[11700, '3개마다'], [8500, '4개마다'], [8500, '5개마다']]],
-  ['10181571912', 12000, '4개마다', [[11700, '2개마다'], [8500, '3개마다'], [8500, '4개마다']]],
-  ['10181582241', 12000, '4개마다', [[10000, '1개마다']]],
-  ['10181586522', 12000, '4개마다', [[10400, '1개마다'], [12000, '3개마다']]],
 ];
 const HK_ISO_SINGLE_BLOCK_MIGRATION = { // 배송 블록 행의 청구 규칙 글자와 배송비 플러스 금액(두께 순서) — 블록 id: { text: [새 목록, [예전 목록들]], plus: [새 목록, [예전 목록들]] }
-  iso_900x1800_single_1: {
-    text: [['10개마다', '5개마다', '4개마다', '4개마다', '4개마다', '4개마다', '2개마다'],
-      [['5개마다', '3개마다', '2개마다', '1개마다', '1개마다', '1개마다', '1개마다'], ['10개마다', '4개마다', '3개마다', '4개마다', '3개마다', '4개마다', '2개마다'], ['10개마다', '5개마다', '4개마다', '4개마다', '3개마다', '3개마다', '2개마다']]],
-    plus: [[12000, 12000, 12000, 12000, 12000, 12000, 12000], [[10400, 11700, 11700, 10000, 10400, 13000, 17000], [12000, 8500, 8500, 12000, 12000, 12000, 12000]]], // 일반 단품 플러스 금액 = 고객에게 받는 배송비 — 전부 12,000원
-  },
-  adhesive_900x1800_single_1: {
-    text: [['10개마다', '5개마다', '4개마다', '4개마다', '4개마다'],
-      [['5개마다', '3개마다', '2개마다', '1개마다', '1개마다'], ['10개마다', '4개마다', '3개마다', '4개마다', '3개마다'], ['10개마다', '5개마다', '4개마다', '4개마다', '3개마다']]],
-    plus: [[12000, 12000, 12000, 12000, 12000], [[8000, 9000, 9000, 7500, 8000], [12000, 8500, 8500, 12000, 12000]]], // 접착식 단품도 같은 배송비(12,000원)로 통일
-  },
 };
 window.hkApplyOneTimeMigrations = function() {
   const index = typeof _hkDbProductIndex === 'function' ? _hkDbProductIndex() : [];
