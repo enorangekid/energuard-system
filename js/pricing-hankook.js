@@ -1745,29 +1745,29 @@ const HK_CHANNEL_LISTINGS = {
     },
     // ── 2026-09-21 추가 2차: 900x1800 단품은 옵션 하나마다 상품ID가 따로(상품당 옵션 1개),
     //    배송비/배송비기준/제주/편도교환도 상품마다 다르다(엑셀 원본 그대로).
-    { categoryId: 'hk_isopink', productId: '8324406068',  baseShipping: 5500, shippingBasis: '5개마다', jejuShipping: 20000, returnExchange: '21000/42000',
+    { categoryId: 'hk_isopink', productId: '8324406068',  baseShipping: 5500, shippingBasis: '5개마다', jejuShipping: 20000, returnExchange: '8000/16000',
       items: [{ productCode: 'Iso_900_1800_10_1',   prevPrice: 3800,  prevShipping: 10400 }] },
-    { categoryId: 'hk_isopink', productId: '8456757485',  baseShipping: 8000, shippingBasis: '5개마다', jejuShipping: 20000, returnExchange: '14000/28000',
+    { categoryId: 'hk_isopink', productId: '8456757485',  baseShipping: 8000, shippingBasis: '5개마다', jejuShipping: 20000, returnExchange: '11000/22000',
       items: [{ productCode: 'Iso_900_1800_20_1',   prevPrice: 7700,  prevShipping: 11700 }] },
-    { categoryId: 'hk_isopink', productId: '11097629335', baseShipping: 9500, shippingBasis: '4개마다', jejuShipping: 20000, returnExchange: '14000/28000',
+    { categoryId: 'hk_isopink', productId: '11097629335', baseShipping: 9500, shippingBasis: '4개마다', jejuShipping: 20000, returnExchange: '13000/26000',
       items: [{ productCode: 'Iso_900_1800_30_1',   prevPrice: 11000, prevShipping: 11700 }] },
-    { categoryId: 'hk_isopink', productId: '8324375715',  baseShipping: 9500, shippingBasis: '3개마다', jejuShipping: 20000, returnExchange: '18000/36000',
+    { categoryId: 'hk_isopink', productId: '8324375715',  baseShipping: 9500, shippingBasis: '3개마다', jejuShipping: 20000, returnExchange: '13000/26000',
       items: [{ productCode: 'Iso_900_1800_40_1',   prevPrice: 15800, prevShipping: 10000 }] },
-    { categoryId: 'hk_isopink', productId: '8131395351',  baseShipping: 12000, shippingBasis: '3개마다', jejuShipping: 30000, returnExchange: '14000/28000',
+    { categoryId: 'hk_isopink', productId: '8131395351',  baseShipping: 12000, shippingBasis: '3개마다', jejuShipping: 30000, returnExchange: '17000/34000',
       items: [{ productCode: 'Iso_900_1800_50_1',   prevPrice: 17300, prevShipping: 10400 }] },
     { categoryId: 'hk_isopink', productId: '8324347562',  baseShipping: 10500, shippingBasis: '2개마다', jejuShipping: 20000, returnExchange: '14000/28000',
       items: [{ productCode: 'Iso_900_1800_70_1',   prevPrice: 29000, prevShipping: 13000 }] },
-    { categoryId: 'hk_isopink', productId: '8324352040',  baseShipping: 16000, shippingBasis: '2개마다', jejuShipping: 20000, returnExchange: '18000/36000',
+    { categoryId: 'hk_isopink', productId: '8324352040',  baseShipping: 16000, shippingBasis: '2개마다', jejuShipping: 20000, returnExchange: '22000/44000',
       items: [{ productCode: 'Iso_900_1800_100_1',  prevPrice: 35500, prevShipping: 17000 }] },
-    { categoryId: 'hk_isopink', productId: '10181453964', baseShipping: 5500, shippingBasis: '5개마다', jejuShipping: 20000, returnExchange: '21000/42000',
+    { categoryId: 'hk_isopink', productId: '10181453964', baseShipping: 5500, shippingBasis: '5개마다', jejuShipping: 20000, returnExchange: '8000/16000',
       items: [{ productCode: 'IsoA_900_1800_10_1',  prevPrice: 8500,  prevShipping: 10400 }] },
-    { categoryId: 'hk_isopink', productId: '10181564057', baseShipping: 8000, shippingBasis: '5개마다', jejuShipping: 20000, returnExchange: '14000/28000',
+    { categoryId: 'hk_isopink', productId: '10181564057', baseShipping: 8000, shippingBasis: '5개마다', jejuShipping: 20000, returnExchange: '11000/22000',
       items: [{ productCode: 'IsoA_900_1800_20_1',  prevPrice: 14250, prevShipping: 11700 }] },
-    { categoryId: 'hk_isopink', productId: '10181571912', baseShipping: 9500, shippingBasis: '4개마다', jejuShipping: 20000, returnExchange: '14000/28000',
+    { categoryId: 'hk_isopink', productId: '10181571912', baseShipping: 9500, shippingBasis: '4개마다', jejuShipping: 20000, returnExchange: '13000/26000',
       items: [{ productCode: 'IsoA_900_1800_30_1',  prevPrice: 20200, prevShipping: 11700 }] },
-    { categoryId: 'hk_isopink', productId: '10181582241', baseShipping: 9500, shippingBasis: '3개마다', jejuShipping: 20000, returnExchange: '18000/36000',
+    { categoryId: 'hk_isopink', productId: '10181582241', baseShipping: 9500, shippingBasis: '3개마다', jejuShipping: 20000, returnExchange: '13000/26000',
       items: [{ productCode: 'IsoA_900_1800_40_1',  prevPrice: 23750, prevShipping: 10000 }] },
-    { categoryId: 'hk_isopink', productId: '10181586522', baseShipping: 12000, shippingBasis: '3개마다', jejuShipping: 30000, returnExchange: '14000/28000',
+    { categoryId: 'hk_isopink', productId: '10181586522', baseShipping: 12000, shippingBasis: '3개마다', jejuShipping: 30000, returnExchange: '17000/34000',
       items: [{ productCode: 'IsoA_900_1800_50_1',  prevPrice: 31300, prevShipping: 10400 }] },
     // 600 계열 고티: 상품 하나에 옵션 2개(600x430, 600x860) — 기준가는 첫 옵션(600x430)
     { categoryId: 'hk_isopink', productId: '10185646787', baseShipping: 0, shippingBasis: '-', jejuShipping: 30000, returnExchange: '20000/40000',
@@ -2109,7 +2109,8 @@ Object.values(HK_CHANNEL_LISTINGS).forEach(list => list.forEach(product => {
    · 대신택배 부피(가로×세로×높이 cm) 운임표로 박스 하나 실제 택배비를 냈다: 7,000 · 10,000 · 12,000 · 12,000 · 15,000 · 13,000 · 20,000.
    · 박스 가득 금액이 실제 택배비 ×1.1이 되게 하되, 배송비는 약 80%만 보이게(5,500 · 8,000 · 9,500 · 9,500 · 12,000 · 10,500 · 16,000)
      하고 나머지를 장당 판매가에 나눠 얹었다: 5,500 · 9,600 · 14,600 · 19,300 · 24,500 · 35,900 · 46,000.
-   · 10/21 정리(나라단열 가격, 12,000원 통일)를 불러올 때 자동으로 덮어쓰던 일반 단품 마이그레이션은 이번 값을 되돌리지 않게 뺐다. 접착식 단품(10~50T)도 같은 기준·배송비로 바꾸고(사용자 지시) 판매가를 같은 몫만큼 올렸다: 9,500 · 17,100 · 21,500 · 26,800 · 34,000(스토어 판매가는 +500 쿠폰분 그대로 — pricing-hankook-store-price.js).
+   · 10/21 정리(나라단열 가격, 12,000원 통일)를 불러올 때 자동으로 덮어쓰던 일반 단품 마이그레이션은 이번 값을 되돌리지 않게 뺐다. 반품·교환비(편도/왕복)도 박스 실제 택배비 +1,000~2,000원으로 맞췄다: 8,000 · 11,000 · 13,000 · 13,000 · 17,000 · 14,000 · 22,000(왕복은 두 배).
+   · 접착식 단품(10~50T)도 같은 기준·배송비로 바꾸고(사용자 지시) 판매가를 같은 몫만큼 올렸다: 9,500 · 17,100 · 21,500 · 26,800 · 34,000(스토어 판매가는 +500 쿠폰분 그대로 — pricing-hankook-store-price.js).
 ═══════════════════════════════════════ */
 /* ═══════════════════════════════════════
    아이소핑크 900x1800 단품 — 판매가 나라단열과 같게 + 배송비·조건 정리 (2026-10-21, 사용자 결정)
