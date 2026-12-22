@@ -1,0 +1,6 @@
+# 공개 저장소에 올리지 않는 작업용 폴더·파일
+outputs/
+.claude/
+.codex_spreadsheet/
+Project_H_stage/
+*.patch
