@@ -67,6 +67,7 @@ CREATE TABLE IF NOT EXISTS hk_history (
 );
 CREATE INDEX IF NOT EXISTS hk_history_saved_at_idx ON hk_history (saved_at DESC);
 
+-- ※ 2026-12-22: 아래 RLS 해제·anon 쓰기 권한은 옛 설정이다. 이 파일을 다시 실행했다면 2026-12-22_lock_anon_write.sql 도 다시 실행한다.
 ALTER TABLE hk_settings         DISABLE ROW LEVEL SECURITY;
 ALTER TABLE hk_products         DISABLE ROW LEVEL SECURITY;
 ALTER TABLE hk_channel_products DISABLE ROW LEVEL SECURITY;

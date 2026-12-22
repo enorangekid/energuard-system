@@ -65,7 +65,7 @@
   const hasData = () => Object.keys(state.edits).length > 0 || Object.keys(state.extras).length > 0 || Object.keys(state.map).length > 0 || state.unassigned !== null;
 
   /* ── 저장: 서버(Supabase hk_settings) + 이 브라우저 사본 ──
-     단가표가 이미 쓰는 hk_settings 테이블(key/value jsonb, anon 읽기·쓰기 허용 — sql/hankook_pricing_tables.sql)에 key 'detail_html' 한 줄로 통째 저장한다.
+     단가표가 이미 쓰는 hk_settings 테이블(key/value jsonb, 읽기는 누구나 · 쓰기는 통합관리자 로그인만 — sql/2026-12-22_lock_anon_write.sql)에 key 'detail_html' 한 줄로 통째 저장한다.
      바꿀 때마다 이 브라우저(localStorage)에 바로 사본을 남기고, 1초 뒤 서버에 올린다. 여러 곳에서 열어도 서로 덮어쓰지 않게 updated_at을 비교해서
      (내가 불러온 시각 그대로일 때만 쓰기) 다른 곳에서 먼저 저장했으면 멈추고 알린다. */
   const SUPABASE_URL = 'https://eukwfypbfqojbaihfqye.supabase.co';
@@ -88,6 +88,7 @@
       saved: `서버에 저장됨${meta.stamp ? ' · ' + new Date(meta.stamp).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : ''}`,
       error: `서버 저장 실패 — 이 브라우저에는 저장됨${detail ? ' (' + detail + ')' : ''}`,
       conflict: '다른 곳에서 먼저 저장했습니다 — [서버에서 불러오기] 또는 [지금 저장](덮어쓰기)',
+      login: '서버에 저장하려면 이 브라우저에서 통합관리자에 로그인하세요 — 지금은 이 브라우저에만 저장됨',
     }[kind] || '';
     node.textContent = text;
     node.className = 'hc-save is-' + kind;
@@ -116,6 +117,9 @@
     pushing = true;
     setSaveStatus('saving');
     try {
+      // 서버 쓰기는 통합관리자 로그인이 있어야 된다(2026-12-22, sql/2026-12-22_lock_anon_write.sql). 같은 주소라 로그인 정보가 공유된다.
+      const { data: auth } = await client.auth.getSession();
+      if (!auth || !auth.session) { setSaveStatus('login'); return; }
       do {
         pushAgain = false;
         const value = { version: 1, edits: state.edits, extras: state.extras, map: state.map, unassigned: state.unassigned };
