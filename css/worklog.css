@@ -64,6 +64,33 @@
    이 버튼은 disabled여도 밝기를 그대로 유지한다(클릭만 막히고 화면은 안 변함, 2026-08-14). */
 .worklog-fab-save-plain:disabled { opacity: 1; cursor: pointer; }
 
+/* 네이버 슈퍼적립 신청 알림(js/worklog-superpoint.js) — 주차 카드 위 띠 + 요일 머리글 배지.
+   띠를 주차 카드 안에 넣으면 주간목표와 요일의 줄 높이가 어긋나서 카드 바깥 위에 둔다(wrapper 간격 40px을 당겨 붙임). */
+.sp-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: -34px; padding: 8px 12px; border: 1px solid #16a34a; border-left: 6px solid #16a34a; border-radius: 8px; background: #f0fdf4; font-size: 13px; color: #14532d; }
+.sp-banner.estimate { border-color: #d97706; background: #fffbeb; color: #78350f; }
+.sp-banner.urgent { border-color: #dc2626; background: #fef2f2; color: #7f1d1d; }
+.sp-title { font-weight: 800; }
+.sp-tag { padding: 1px 8px; border-radius: 10px; background: #16a34a; color: #fff; font-size: 11px; font-weight: 800; }
+.sp-banner.estimate .sp-tag { background: #d97706; }
+.sp-banner.urgent .sp-tag { background: #dc2626; }
+.sp-period { font-weight: 700; }
+.sp-path { font-size: 11px; opacity: 0.7; }
+/* 버튼은 글 바로 뒤에 둔다 — 오른쪽 끝에 붙이면 업무일지를 가로로 밀어 볼 때 화면 밖으로 나간다 */
+.sp-actions { display: flex; gap: 6px; margin-left: 6px; }
+.sp-btn { border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #334155; padding: 3px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
+.sp-btn.primary { border-color: var(--primary); background: var(--primary); color: #fff; }
+.sp-btn.link { border: none; background: none; padding: 0 4px; color: var(--primary); text-decoration: underline; }
+.sp-form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; font-size: 12px; font-weight: 700; }
+.sp-form[hidden] { display: none; }
+.sp-form input { margin-left: 4px; border: 1px solid #cbd5e1; border-radius: 6px; padding: 2px 6px; font-size: 12px; }
+.sp-quiet { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: -34px; font-size: 12px; color: #94a3b8; }
+.sp-chip { padding: 1px 7px; border-radius: 10px; background: #16a34a; color: #fff; font-size: 11px; font-weight: 800; white-space: nowrap; }
+.sp-chip.estimate { background: #d97706; }
+.sp-chip.urgent { background: #dc2626; }
+.day-column.sp-day .day-header { box-shadow: inset 0 -4px 0 #d97706; }
+.day-column.sp-day:has(.sp-chip:not(.estimate)) .day-header { box-shadow: inset 0 -4px 0 #16a34a; }
+.day-column.sp-urgent .day-header, .day-column.sp-urgent.sp-day:has(.sp-chip) .day-header { box-shadow: inset 0 -4px 0 #dc2626; }
+
 .header-left-simple { display: flex; gap: 15px; align-items: center; }
 .monthly-wrapper { display: flex; flex-direction: column; gap: 40px; }
 .week-row { display: flex; gap: 20px; align-items: flex-start; }

@@ -570,6 +570,7 @@ function initMonthlyLog() {
     weekDiv.innerHTML = planHtml + dailyHtml;
     container.appendChild(weekDiv);
   });
+  if (window.renderSuperPointNotice) window.renderSuperPointNotice(); // 슈퍼적립 신청 알림(js/worklog-superpoint.js)
 }
 
 function setupDragSelection() {
