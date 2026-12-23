@@ -434,15 +434,19 @@ async function selectWorklogMonth(month, year) {
 window.selectWorklogMonth = selectWorklogMonth;
 
 window.handleWorklogYearChange = function(sel) {
-  selectWorklogMonth(currentWorkMonth, Number(sel.value));
+  const year = Number(sel.value);
+  // 내년을 고르면 미리 적으려는 것이므로 1월부터 보여 준다
+  selectWorklogMonth(year > new Date().getFullYear() ? 1 : currentWorkMonth, year);
 };
 
 function renderWorklogYearSelect() {
   const sel = document.getElementById('worklogYearSelect');
   if (!sel) return;
-  const curYear = new Date().getFullYear();
+  const now = new Date();
+  const curYear = now.getFullYear();
+  const lastYear = now.getMonth() === 11 ? curYear + 1 : curYear; // 12월에는 다음 해 계획을 미리 적을 수 있게 내년도 보여 준다
   const years = [];
-  for (let y = curYear; y >= curYear - 3; y--) years.push(y);
+  for (let y = lastYear; y >= curYear - 3; y--) years.push(y);
   sel.innerHTML = years.map(y => `<option value="${y}"${y === currentWorkYear ? ' selected' : ''}>${y}년</option>`).join('');
 }
 
